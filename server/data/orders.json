@@ -1,0 +1,460 @@
+[
+  {
+    "id": "086df5b8-a3e8-4f5f-912d-8e6d45784de1",
+    "createdAt": "2025-10-03T19:04:37.006Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "haytha",
+      "lastName": "zaa",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "p_nhpxhwnc8m",
+        "name": "alae",
+        "price": 200,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 200,
+      "shipping": 0,
+      "total": 200
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "f2c5bbef-be4d-4c9f-838d-bb4c4a5019a0",
+    "createdAt": "2025-10-03T17:20:44.322Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "alae",
+      "lastName": "zaaboul",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "dress001",
+        "name": "Elegant Summer Dress",
+        "price": 399,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 399,
+      "shipping": 0,
+      "total": 399
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "4045cbfd-1897-430f-a3ae-e0bdcc8f0d30",
+    "createdAt": "2025-10-03T16:49:25.564Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "youssef",
+      "lastName": "awni",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "p_rfc2yubcm5",
+        "name": "test20",
+        "price": 550,
+        "qty": 1,
+        "size": "XS",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 550,
+      "shipping": 0,
+      "total": 550
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "cf010b66-9c5d-4ff2-a3a1-1b6c7dab64dd",
+    "createdAt": "2025-10-03T16:20:21.548Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "haytham",
+      "lastName": "zaaboul",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "dress001",
+        "name": "Elegant Summer Dress",
+        "price": 399,
+        "qty": 1,
+        "size": "M",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 399,
+      "shipping": 0,
+      "total": 399
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "ce97d8a8-9643-455b-8dc9-6d2c026aabc5",
+    "createdAt": "2025-09-05T19:44:38.741Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "haytham",
+      "lastName": "zaaboul",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "p_gkql8h4wdw",
+        "name": "Layla chraa test",
+        "price": 250,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 250,
+      "shipping": 0,
+      "total": 250
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "d6aac5db-d377-4551-b244-e0e7fb915ad2",
+    "createdAt": "2025-09-03T14:05:28.239Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "sana",
+      "lastName": "chraa",
+      "phone": "+212715090801",
+      "address": "taroudant ",
+      "city": "taroudant",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "p_6c2lqal6ak",
+        "name": "sana chraa",
+        "price": 500,
+        "qty": 1,
+        "size": "2XL",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 500,
+      "shipping": 0,
+      "total": 500
+    },
+    "status": "abandoned",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": "",
+    "updatedAt": "2025-09-03T14:06:33.712Z"
+  },
+  {
+    "id": "7d439507-b5ea-4737-afe6-3f6230e07c68",
+    "createdAt": "2025-08-25T23:30:46.863Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "Ahmed",
+      "lastName": "zaaboul",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "jelaba001",
+        "name": "Sporty Jelaba",
+        "price": 299,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 299,
+      "shipping": 0,
+      "total": 299
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": "",
+    "updatedAt": "2025-09-03T13:01:39.968Z"
+  },
+  {
+    "id": "2e81582b-17f9-4207-878b-e548b313533d",
+    "createdAt": "2025-08-25T23:24:34.309Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "Layla ",
+      "lastName": "chraa",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "howara",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "jelaba001",
+        "name": "Sporty Jelaba",
+        "price": 299,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 299,
+      "shipping": 0,
+      "total": 299
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "39468212-b390-4c22-aa81-651ed8a8bd38",
+    "createdAt": "2025-08-25T23:17:20.567Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "haytham",
+      "lastName": "zaaboul",
+      "phone": "+212715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE, LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": "ffffffff"
+    },
+    "items": [
+      {
+        "id": "jelaba001",
+        "name": "Sporty Jelaba",
+        "price": 299,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 299,
+      "shipping": 0,
+      "total": 299
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "ccd4a459-5d13-4207-a4ce-cb163a77ed40",
+    "createdAt": "2025-08-25T20:52:26.013Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "Mark",
+      "lastName": "Walls",
+      "phone": "+1 (871) 898-2835",
+      "address": "Quasi nisi asperiore",
+      "city": "Cum atque aliquam qu",
+      "note": "Rerum consectetur iu"
+    },
+    "items": [
+      {
+        "id": "p1",
+        "name": "Elegant Robe",
+        "price": 450,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 450,
+      "shipping": 0,
+      "total": 450
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "4e681f85-5086-40b5-a7bb-da4e09dc8be4",
+    "createdAt": "2025-08-25T20:51:57.948Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "Oumnia",
+      "lastName": "ZAABOUL",
+      "phone": "0662321846",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "p1",
+        "name": "Elegant Robe",
+        "price": 450,
+        "qty": 3,
+        "size": "M",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 1350,
+      "shipping": 0,
+      "total": 1350
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "223f9618-a8d6-4b86-a051-67733a85d305",
+    "createdAt": "2025-08-25T20:51:42.802Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "JAOUAD",
+      "lastName": "zaaboul",
+      "phone": "0662321846",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "jelaba001",
+        "name": "Sporty Jelaba",
+        "price": 299,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 299,
+      "shipping": 0,
+      "total": 299
+    },
+    "status": "new",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": ""
+  },
+  {
+    "id": "f0c5624c-1659-48a1-bed0-c9411db3194a",
+    "createdAt": "2025-08-25T20:27:59.478Z",
+    "paymentMethod": "COD",
+    "customer": {
+      "firstName": "haytham",
+      "lastName": "zaaboul",
+      "phone": "0715090801",
+      "address": "LOT IBN KHALDOUNE N 240 SIDI SLIMANE",
+      "city": "Sidi Slimane",
+      "note": ""
+    },
+    "items": [
+      {
+        "id": "dress001",
+        "name": "Elegant Summer Dress",
+        "price": 399,
+        "qty": 1,
+        "size": "S",
+        "color": null
+      }
+    ],
+    "totals": {
+      "subtotal": 399,
+      "shipping": 0,
+      "total": 399
+    },
+    "status": "contacted",
+    "contacted": false,
+    "started": false,
+    "delivered": false,
+    "closed": false,
+    "abandoned": false,
+    "details": "",
+    "updatedAt": "2025-08-25T20:30:41.998Z"
+  }
+]

@@ -1,0 +1,137 @@
+/* Scope everything to the admin layout only */
+.admin-layout{
+  --al-bg: #f6f8fc;
+  --al-surface: #ffffff;
+  --al-text: #0f172a;
+  --al-muted: #64748b;
+  --al-border: #e6e9f2;
+  --al-ring: rgba(99,102,241,.28);
+  --al-shadow: 0 10px 30px rgba(2,6,23,.08);
+  --al-primary: #6366f1;
+
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: var(--al-bg);
+}
+
+@media (prefers-color-scheme: dark){
+  .admin-layout{
+    /* --al-bg:#0b1220; */
+    --al-surface:#0f172a;
+    --al-text:#e5e7eb;
+    --al-muted:#94a3b8;
+    --al-border:#1f2a44;
+    --al-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+}
+
+/* Sidebar */
+.admin-layout .al-sidebar{
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 18px 16px;
+  border-right: 1px solid var(--al-border);
+  background:
+    radial-gradient(1200px 400px at -200px -100px, rgba(99,102,241,.12), transparent 60%),
+    var(--al-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Brand */
+.admin-layout .al-brand{
+  font-weight: 800;
+  letter-spacing: .2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--al-text);
+}
+.admin-layout .al-brand .al-dot{
+  color: var(--al-primary);
+  filter: drop-shadow(0 0 6px rgba(99,102,241,.5));
+}
+
+/* Nav */
+.admin-layout .al-nav{
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.admin-layout .al-navlink{
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--al-text);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background .18s ease, transform .12s ease, box-shadow .15s ease, border-color .18s ease;
+}
+.admin-layout .al-navlink:hover{
+  background: rgba(99,102,241,.06);
+  transform: translateY(-1px);
+  box-shadow: var(--al-shadow);
+}
+.admin-layout .al-navlink.active{
+  background: rgba(99,102,241,.12);
+  border-color: rgba(99,102,241,.35);
+  box-shadow: 0 0 0 4px var(--al-ring);
+}
+
+/* Spacer pushes user section to bottom */
+.admin-layout .al-spacer{ flex: 1 1 auto; }
+
+/* User & logout */
+.admin-layout .al-user{
+  display: grid;
+  gap: 8px;
+}
+.admin-layout .al-email{
+  font-size: 12px;
+  color: var(--al-muted);
+  word-break: break-all;
+}
+.admin-layout .al-btn{
+  border: 1px solid var(--al-border);
+  background: var(--al-surface);
+  color: var(--al-text);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .15s ease, background .2s ease;
+}
+.admin-layout .al-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--al-shadow);
+}
+.admin-layout .al-logout{
+  background: linear-gradient(180deg, #f43f5e, #e11d48);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Main area */
+.admin-layout .al-main{
+  padding: 24px;
+}
+
+/* Responsive */
+@media (max-width: 920px){
+  .admin-layout{
+    grid-template-columns: 200px 1fr;
+  }
+}
+@media (max-width: 720px){
+  .admin-layout{
+    grid-template-columns: 1fr;
+  }
+  .admin-layout .al-sidebar{
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--al-border);
+    border-radius: 0 0 16px 16px;
+  }
+}

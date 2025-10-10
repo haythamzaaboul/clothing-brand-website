@@ -1,0 +1,137 @@
+[
+  {
+    "id": "p2",
+    "name": "Silk Robe",
+    "images": [
+      "src/images/product2.jpg"
+    ],
+    "description": "Luxurious silk robe for premium comfort.",
+    "price": 620,
+    "category": "robe",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 2,
+      "L": 0
+    },
+    "lowStock": false,
+    "limitedQty": {
+      "total": 20,
+      "left": 7
+    }
+  },
+  {
+    "id": "dress001",
+    "name": "Elegant Summer Dress",
+    "price": 399,
+    "description": "A light and airy summer dress made from breathable cotton.",
+    "category": "robe",
+    "images": [
+      "src/assets/dress001-1.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "lowStock": true,
+    "stockBySize": {
+      "S": 2,
+      "M": 5,
+      "L": 0
+    },
+    "limitedQty": {
+      "total": 30,
+      "left": 11
+    }
+  },
+  {
+    "id": "jelaba001",
+    "name": "Sporty Jelaba",
+    "price": 299,
+    "description": "A modern sporty take on the traditional jelaba, perfect for casual wear.",
+    "category": "jelaba sport",
+    "images": [
+      "src/assets/jelaba001-1.jpg",
+      "src/products/jelaba001-2.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "lowStock": true,
+    "limitedQty": {
+      "total": 10,
+      "left": 3
+    },
+    "stockBySize": {
+      "S": 1,
+      "M": 2,
+      "L": 1
+    }
+  },
+  {
+    "id": "p_6c2lqal6ak",
+    "name": "sana chraa",
+    "slug": "sana-chraa",
+    "category": "robe",
+    "price": 500,
+    "description": "sana chraa khyata nadia",
+    "sizes": [
+      "S",
+      "M",
+      "2XL"
+    ],
+    "stockBySize": {
+      "XS": 0,
+      "S": 2,
+      "M": 2,
+      "L": 0,
+      "XL": 0,
+      "2XL": 2
+    },
+    "limitedQty": {
+      "total": 6,
+      "left": 6
+    },
+    "images": [
+      "src/assets/7wayj-6f73d2c4bf.webp"
+    ],
+    "status": "active"
+  },
+  {
+    "id": "p_ospk9gw0m5",
+    "name": "test video 2",
+    "slug": "test-video-2",
+    "category": "robe",
+    "price": 0,
+    "description": "test",
+    "sizes": [
+      "XS"
+    ],
+    "stockBySize": {
+      "XS": 22,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0,
+      "2XL": 0,
+      "3XL": 0
+    },
+    "limitedQty": {
+      "total": 22,
+      "left": 22
+    },
+    "images": [
+      "src/assets/robe-look-b32a19a05d.mp4",
+      "src/assets/clothes-19f330106b.webp"
+    ],
+    "videos": [],
+    "status": "active"
+  }
+]
