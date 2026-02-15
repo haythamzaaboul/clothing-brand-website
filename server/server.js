@@ -15,9 +15,15 @@ import productsRouter from "./routes/products.js";
 import ordersRouter from "./routes/orders.js";
 import adminRouter, { CLIENT_ASSETS } from "./routes/admin.js";
 import settingsRouter from "./routes/settings.js";
-import { readSessionFromCookie } from "./middleware/authMiddleware.js";
+import { readSessionFromCookie, requireAdmin } from "./middleware/authMiddleware.js";
 
 dotenv.config();
+
+/* ========= STARTUP VALIDATION ========= */
+if (!process.env.JWT_SECRET) {
+  console.error("FATAL: JWT_SECRET environment variable is required.");
+  process.exit(1);
+}
 
 /* ========= ENV & CONSTANTS ========= */
 const isProd = process.env.NODE_ENV === "production";
@@ -112,8 +118,8 @@ app.use((req, res, next) => {
   // 1) allow multipart uploads
   if (req.is("multipart/form-data")) return next();
 
-  // 2) explicit path whitelist (cover both mounts)
-  if (req.path.startsWith("/api/admin/uploads") || req.path.startsWith("/api/uploads")) {
+  // 2) allow admin upload paths
+  if (req.path.startsWith("/api/admin/uploads")) {
     return next();
   }
 
@@ -162,9 +168,8 @@ app.use((req, res, next) => {
 });
 
 /* ========= API ROUTES ========= */
-// Admin on both mounts
+// Admin routes (auth enforced inside adminRouter)
 app.use("/api/admin", adminRouter);
-app.use("/api", adminRouter);
 
 // Public/product reads
 app.use("/api", productsRouter);
@@ -202,6 +207,19 @@ app.post("/api/contact", async (req, res) => {
       return res.status(400).json({ ok: false, msg: "Message trop long." });
     }
 
+    // Validate email format to prevent header injection
+    const emailStr = String(email).trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailStr)) {
+      return res.status(400).json({ ok: false, msg: "Email invalide." });
+    }
+
+    // Strip newlines/carriage returns from header-used fields to prevent email header injection
+    const safeName = String(name).replace(/[\r\n]/g, " ").trim().slice(0, 200);
+    const safeEmail = emailStr.replace(/[\r\n]/g, "").slice(0, 254);
+    const safePhone = String(phone || "-").replace(/[\r\n]/g, " ").trim().slice(0, 30);
+    const safeSubject = String(subject || "").replace(/[\r\n]/g, " ").trim().slice(0, 200);
+    const safeMessage = String(message).slice(0, 5000);
+
     const transporter = nodemailer.createTransport({
       host: SMTP_HOST,
       port: Number(SMTP_PORT),
@@ -211,29 +229,29 @@ app.post("/api/contact", async (req, res) => {
 
     const text = [
       "Nouveau message de contact",
-      `Nom: ${name}`,
-      `Email: ${email}`,
-      `Téléphone: ${phone || "-"}`,
-      `Objet: ${subject || "-"}`,
+      `Nom: ${safeName}`,
+      `Email: ${safeEmail}`,
+      `Téléphone: ${safePhone}`,
+      `Objet: ${safeSubject || "-"}`,
       "",
-      message || "",
+      safeMessage || "",
     ].join("\n");
 
     const html = `
       <h2>Nouveau message de contact</h2>
-      <p><strong>Nom :</strong> ${escapeHtml(name)}</p>
-      <p><strong>Email :</strong> ${escapeHtml(email)}</p>
-      <p><strong>Téléphone :</strong> ${escapeHtml(phone || "-")}</p>
-      <p><strong>Objet :</strong> ${escapeHtml(subject || "-")}</p>
+      <p><strong>Nom :</strong> ${escapeHtml(safeName)}</p>
+      <p><strong>Email :</strong> ${escapeHtml(safeEmail)}</p>
+      <p><strong>Téléphone :</strong> ${escapeHtml(safePhone)}</p>
+      <p><strong>Objet :</strong> ${escapeHtml(safeSubject || "-")}</p>
       <hr/>
-      <pre style="white-space:pre-wrap;font:inherit">${escapeHtml(message || "")}</pre>
+      <pre style="white-space:pre-wrap;font:inherit">${escapeHtml(safeMessage || "")}</pre>
     `;
 
     await transporter.sendMail({
       from: `"MyBrand contact" <${SMTP_USER}>`,
       to: TO_EMAIL,
-      replyTo: email,
-      subject: subject ? `[Contact] ${subject}` : "[Contact] Nouveau message",
+      replyTo: safeEmail,
+      subject: safeSubject ? `[Contact] ${safeSubject}` : "[Contact] Nouveau message",
       text,
       html,
     });
@@ -243,7 +261,7 @@ app.post("/api/contact", async (req, res) => {
   } catch (err) {
     console.error("MAIL ERROR:", err);
     res.set("Cache-Control", "no-store");
-    return res.status(500).json({ ok: false, msg: "Erreur d’envoi." });
+    return res.status(500).json({ ok: false, msg: "Erreur d'envoi." });
   }
 });
 
@@ -256,8 +274,8 @@ function escapeHtml(s = "") {
     .replaceAll("'", "&#039;");
 }
 
-/* ---- Admin toggles (protect in real prod!) ---- */
-app.post("/api/admin/toggle-block", (req, res) => {
+/* ---- Admin toggles ---- */
+app.post("/api/admin/toggle-block", requireAdmin, (req, res) => {
   settings.siteBlocked = Boolean(req.body?.siteBlocked);
   settings.checkoutOpen = Boolean(req.body?.checkoutOpen ?? settings.checkoutOpen);
   res.set("Cache-Control", "no-store");
@@ -271,11 +289,14 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
   console.error(err);
+  const status = err.status || 500;
+  // Don't leak internal error details in production
+  const message = isProd && status >= 500 ? "Internal Server Error" : (err.message || "Internal Server Error");
   res
-    .status(err.status || 500)
+    .status(status)
     .type("application/json; charset=utf-8")
     .set("Cache-Control", "no-store")
-    .json({ error: err.message || "Internal Server Error" });
+    .json({ error: message });
 });
 
 /* ========= START ========= */
@@ -283,12 +304,4 @@ app.listen(PORT, () => {
   console.log(
     `API running on http://localhost:${PORT}  (env=${process.env.NODE_ENV || "development"})`
   );
-});
-
-
-console.log("SMTP config:", {
-  host: process.env.SMTP_HOST,
-  port: process.env.SMTP_PORT,
-  secure: process.env.SMTP_SECURE,
-  user: process.env.SMTP_USER
 });

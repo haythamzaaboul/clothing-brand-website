@@ -31,8 +31,10 @@ function readOrders() {
 
 function writeOrders(list) {
   ensureDataFile();
-  fs.writeFileSync(ORDERS_JSON, JSON.stringify(list, null, 2), "utf8");
-  console.log("[orders] wrote", list.length, "orders to", ORDERS_JSON);
+  // Atomic write: write to temp file then rename to prevent data corruption on crash
+  const tmp = `${ORDERS_JSON}.tmp-${Date.now()}`;
+  fs.writeFileSync(tmp, JSON.stringify(list, null, 2), "utf8");
+  fs.renameSync(tmp, ORDERS_JSON);
 }
 
 function calcTotals(items = []) {

@@ -2,7 +2,7 @@ import express from "express";
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
-import { requireAuth } from "../middleware/authMiddleware.js";
+import { requireAdmin } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -71,7 +71,7 @@ router.get("/", async (_req, res) => {
  * Accepts either {settings:{...}} or a flat object body
  * Returns { settings: {...} }
  */
-router.put("/", requireAuth, async (req, res) => {
+router.put("/", requireAdmin, async (req, res) => {
   try {
     const incoming = pickSettingsFromBody(req.body);
     const current = await readSettings();
