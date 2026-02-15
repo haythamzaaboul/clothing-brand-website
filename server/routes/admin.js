@@ -4,12 +4,16 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { fileURLToPath } from "url";
+import { requireAdmin } from "../middleware/authMiddleware.js";
 
 // ESM-safe multer import (works whether default or CJS)
 import multerImport from "multer";
 const multer = multerImport.default || multerImport;
 
 const router = express.Router();
+
+// All admin routes require admin authentication
+router.use(requireAdmin);
 
 /* --------------------------- Stable paths --------------------------- */
 const __filename = fileURLToPath(import.meta.url);
